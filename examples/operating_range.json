@@ -1,0 +1,22 @@
+[
+  {
+    "name": "shield_emissivity",
+    "path": ["links", "vessel IR", "law", "emissivity"],
+    "values": [0.05, 0.12, 0.25]
+  },
+  {
+    "name": "plate_power_w",
+    "path": ["nodes", "plate", "power_w"],
+    "values": [0.005, 0.025, 0.1]
+  },
+  {
+    "name": "cold_link_w_per_k",
+    "path": ["links", "cold link", "law", "w_per_k"],
+    "values": [0.08, 0.22, 0.5]
+  },
+  {
+    "name": "mount_w_per_k",
+    "path": ["links", "mount", "law", "w_per_k"],
+    "values": [0.005, 0.015, 0.045]
+  }
+]

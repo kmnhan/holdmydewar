@@ -1,0 +1,32 @@
+/target/
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+/results/
+.ruff_cache/
+
+# Local models, CAD exports and generated numerical data
+/local/
+*.[sS][tT][eE][pP]
+*.[sS][tT][pP]
+*.[sS][tT][lL]
+*.[iI][gG][eE][sS]
+*.[iI][gG][sS]
+*.[dD][xX][fF]
+*.[dD][wW][gG]
+*.FCStd
+*.npy
+*.npz
+*.msh
+!examples/bar.msh
+*.vtk
+*.vtu
+
+# Python distributions and type checks
+/dist/
+/build/
+# Maturin writes the upstream notices here for editable installs.
+/python/holdmydewar/licenses/embree/
+*.egg-info/
+.ty/

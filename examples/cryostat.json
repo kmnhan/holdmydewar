@@ -1,0 +1,90 @@
+{
+  "nodes": [
+    {"name": "vessel", "fixed_k": 293},
+    {"name": "finger", "initial_k": 45, "cooler": [[30, 0], [45, 3], [70, 8]]},
+    {"name": "shield", "initial_k": 50},
+    {"name": "lid", "fixed_k": 4.2},
+    {"name": "stage", "initial_k": 6, "power_w": 0.005}
+  ],
+  "links": [
+    {
+      "name": "blanket",
+      "from": "vessel",
+      "to": "shield",
+      "law": {
+        "kind": "mli",
+        "area_m2": 0.4,
+        "layers": 30,
+        "alpha_w_m2_k2": 0.0001401,
+        "beta_w_m2_k4": 3.741e-09
+      }
+    },
+    {
+      "name": "warm supports",
+      "from": "vessel",
+      "to": "shield",
+      "law": {
+        "kind": "solid",
+        "material": {"kind": "g10_normal"},
+        "geometry": {"kind": "rod", "area_m2": 0.00012, "length_m": 0.1}
+      }
+    },
+    {
+      "name": "first stage seat",
+      "from": "shield",
+      "to": "finger",
+      "law": {"kind": "resistance", "k_per_w": 1.5}
+    },
+    {
+      "name": "cold supports",
+      "from": "shield",
+      "to": "stage",
+      "law": {
+        "kind": "solid",
+        "material": {"kind": "stainless304"},
+        "geometry": {
+          "kind": "axial_tube",
+          "inner_radius_m": 0.0048,
+          "outer_radius_m": 0.005,
+          "length_m": 0.08
+        }
+      }
+    },
+    {
+      "name": "shield radiation",
+      "from": "stage",
+      "to": "shield",
+      "law": {
+        "kind": "radiation",
+        "area_m2": 0.1,
+        "emissivity": 0.04,
+        "other_area_m2": 0.4,
+        "other_emissivity": 0.08
+      }
+    },
+    {
+      "name": "residual helium",
+      "from": "stage",
+      "to": "shield",
+      "law": {
+        "kind": "gas",
+        "area_m2": 0.1,
+        "accommodation": 1,
+        "other_area_m2": 0.4,
+        "other_accommodation": 0.5,
+        "pressure_pa": 1e-05,
+        "omega_w_m2_pa_k": 2.13
+      }
+    },
+    {
+      "name": "thermal strap",
+      "from": "stage",
+      "to": "lid",
+      "law": {
+        "kind": "solid",
+        "material": {"kind": "ofhc", "rrr": 50},
+        "geometry": {"kind": "rod", "area_m2": 1e-05, "length_m": 0.2}
+      }
+    }
+  ]
+}

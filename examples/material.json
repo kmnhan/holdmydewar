@@ -1,0 +1,5 @@
+{
+  "material": {"kind": "ofhc", "rrr": 100},
+  "temperatures_k": [4, 5, 80, 300],
+  "reference_k": 4
+}

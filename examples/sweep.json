@@ -1,0 +1,23 @@
+{
+  "network": {
+    "nodes": [
+      {"name": "bath", "fixed_k": 4},
+      {"name": "heater", "power_w": 0.2, "initial_k": 8}
+    ],
+    "links": [
+      {
+        "name": "mount",
+        "from": "heater",
+        "to": "bath",
+        "law": {"kind": "conductance", "w_per_k": 0.1}
+      }
+    ]
+  },
+  "axes": [
+    {
+      "name": "heater_w",
+      "path": ["nodes", "heater", "power_w"],
+      "values": [0.1, 0.2, 0.4]
+    }
+  ]
+}

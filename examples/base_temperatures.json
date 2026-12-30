@@ -1,0 +1,89 @@
+{
+  "nodes": [
+    {"name": "ambient", "fixed_k": 295},
+    {"name": "first"},
+    {"name": "second"},
+    {"name": "shield", "initial_k": 55},
+    {"name": "plate", "initial_k": 6, "power_w": 0.025},
+    {"name": "sensor", "initial_k": 7, "power_w": 0.003}
+  ],
+  "load_maps": [
+    {
+      "nodes": ["first", "second"],
+      "first_w": [0, 8, 20, 50],
+      "second_w": [0, 0.2, 0.7, 2],
+      "temperature_k": [
+        [[21, 2.5], [21.4, 3.1], [22.4, 4.6], [25, 8.5]],
+        [[25, 2.42], [25.32, 3.052], [26.12, 4.632], [28.2, 8.74]],
+        [[31, 2.3], [31.2, 2.98], [31.7, 4.68], [33, 9.1]],
+        [[46, 2], [45.9, 2.8], [45.65, 4.8], [45, 10]]
+      ]
+    }
+  ],
+  "links": [
+    {
+      "name": "vessel IR",
+      "from": "shield",
+      "to": "ambient",
+      "law": {
+        "kind": "radiation",
+        "area_m2": 0.24,
+        "emissivity": 0.12,
+        "other_area_m2": 0.36,
+        "other_emissivity": 0.16
+      }
+    },
+    {
+      "name": "warm support",
+      "from": "ambient",
+      "to": "shield",
+      "law": {
+        "kind": "solid",
+        "material": {"kind": "stainless304"},
+        "geometry": {"kind": "rod", "area_m2": 4.5e-05, "length_m": 0.15}
+      }
+    },
+    {
+      "name": "shield clamp",
+      "from": "shield",
+      "to": "first",
+      "law": {"kind": "conductance", "w_per_k": 1.8}
+    },
+    {
+      "name": "shield IR",
+      "from": "plate",
+      "to": "shield",
+      "law": {
+        "kind": "radiation",
+        "area_m2": 0.04,
+        "emissivity": 0.08,
+        "other_area_m2": 0.24,
+        "other_emissivity": 0.12
+      }
+    },
+    {
+      "name": "intercepted leads",
+      "from": "shield",
+      "to": "plate",
+      "law": {"kind": "conductance", "w_per_k": 0.00025}
+    },
+    {
+      "name": "cold link",
+      "from": "plate",
+      "to": "second",
+      "law": {"kind": "conductance", "w_per_k": 0.22}
+    },
+    {
+      "name": "mount",
+      "from": "sensor",
+      "to": "plate",
+      "law": {"kind": "conductance", "w_per_k": 0.015}
+    },
+    {
+      "name": "stray aperture",
+      "from": "ambient",
+      "to": "sensor",
+      "law": {"kind": "effective_radiation", "exchange_area_m2": 4e-07}
+    }
+  ]
+}

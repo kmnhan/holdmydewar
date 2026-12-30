@@ -1,0 +1,18 @@
+{
+  "nodes": [
+    {"name": "warm", "fixed_k": 44},
+    {"name": "bath", "fixed_k": 4}
+  ],
+  "links": [
+    {
+      "name": "bar",
+      "from": "warm",
+      "to": "bath",
+      "law": {
+        "kind": "solid",
+        "material": {"kind": "constant", "k_w_mk": 10},
+        "geometry": {"kind": "rod", "area_m2": 0.001, "length_m": 0.1}
+      }
+    }
+  ]
+}

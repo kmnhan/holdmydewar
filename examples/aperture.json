@@ -1,0 +1,65 @@
+{
+  "rays": 250000,
+  "seed": 718,
+  "max_bounces": 256,
+  "min_weight": 1e-08,
+  "probe": {
+    "node": "sensor",
+    "temperature_k": 12,
+    "absorptance": 0.65,
+    "center_m": [0, 0, 0],
+    "normal": [0, 0, 1],
+    "x_axis": [1, 0, 0],
+    "shape": {"kind": "rectangle", "width_m": 0.008, "height_m": 0.008}
+  },
+  "environment": {"node": "room", "temperature_k": 295},
+  "surfaces": [
+    {
+      "node": "screen",
+      "temperature_k": 50,
+      "emissivity": 0.15,
+      "specular": 0.2,
+      "geometry": {
+        "kind": "panel",
+        "center_m": [0, 0, 0.1],
+        "normal": [0, 0, -1],
+        "holes": [
+          {"shape": {"kind": "disk", "radius_m": 0.02}}
+        ]
+      }
+    },
+    {
+      "node": "screen",
+      "temperature_k": 50,
+      "emissivity": 0.15,
+      "specular": 0.2,
+      "geometry": {
+        "kind": "cylinder",
+        "center_m": [0, 0, 0],
+        "axis": [0, 0, 1],
+        "length_m": 0.2,
+        "radius_m": 0.05
+      }
+    },
+    {
+      "node": "screen",
+      "temperature_k": 50,
+      "emissivity": 0.95,
+      "geometry": {"kind": "panel", "center_m": [0, 0, -0.1], "normal": [0, 0, 1]}
+    },
+    {
+      "node": "stop",
+      "temperature_k": 77,
+      "emissivity": 0.95,
+      "geometry": {
+        "kind": "panel",
+        "center_m": [0, 0, 0.15],
+        "normal": [0, 0, -1],
+        "x_axis": [1, 0, 0],
+        "holes": [
+          {"offset_m": [0.006, 0], "shape": {"kind": "disk", "radius_m": 0.015}}
+        ]
+      }
+    }
+  ]
+}

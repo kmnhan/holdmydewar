@@ -1,0 +1,75 @@
+{
+  "network": {
+    "nodes": [
+      {"name": "bath", "fixed_k": 4.0},
+      {"name": "heater", "initial_k": 8.0, "power_w": 0.4}
+    ]
+  },
+  "meshes": [
+    {
+      "name": "warm_bar",
+      "material": {"kind": "constant", "k_w_mk": 10.0},
+      "vertices_m": [
+        [0.1, 0, 0],
+        [0.2, 0, 0],
+        [0.1, 0.02, 0],
+        [0.2, 0.02, 0],
+        [0.1, 0, 0.05],
+        [0.2, 0, 0.05],
+        [0.1, 0.02, 0.05],
+        [0.2, 0.02, 0.05]
+      ],
+      "tetrahedra": [
+        [0, 1, 3, 7],
+        [0, 1, 5, 7],
+        [0, 2, 3, 7],
+        [0, 2, 6, 7],
+        [0, 4, 5, 7],
+        [0, 4, 6, 7]
+      ],
+      "ports": [
+        {"node": "heater", "vertices": [1, 3, 5, 7]}
+      ],
+      "patches": [
+        {"kind": "surface", "node": "base", "triangles": [[0, 2, 6], [4, 6, 0]]}
+      ]
+    },
+    {
+      "name": "cold_bar",
+      "material": {"kind": "constant", "k_w_mk": 10.0},
+      "vertices_m": [
+        [0, 0, 0],
+        [0.1, 0, 0],
+        [0, 0.02, 0],
+        [0.1, 0.02, 0],
+        [0, 0, 0.05],
+        [0.1, 0, 0.05],
+        [0, 0.02, 0.05],
+        [0.1, 0.02, 0.05]
+      ],
+      "tetrahedra": [
+        [0, 1, 3, 7],
+        [0, 1, 5, 7],
+        [0, 2, 3, 7],
+        [0, 2, 6, 7],
+        [0, 4, 5, 7],
+        [0, 4, 6, 7]
+      ],
+      "ports": [
+        {"node": "bath", "vertices": [0, 2, 4, 6]}
+      ],
+      "patches": [
+        {"node": "top", "kind": "surface", "triangles": [[1, 3, 7], [5, 7, 1]]}
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "name": "joint",
+      "from": {"mesh": "warm_bar", "patch": "base"},
+      "to": {"mesh": "cold_bar", "patch": "top"},
+      "h_w_m2k": 200
+    }
+  ],
+  "options": {"temperature_tolerance_k": 0.001, "heat_tolerance_w": 1e-06}
+}

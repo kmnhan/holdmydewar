@@ -1,0 +1,60 @@
+[[repos]]
+repo = "builtin"
+hooks = [
+    { id = "check-added-large-files" },
+    { id = "check-merge-conflict" },
+    { id = "check-json" },
+    { id = "check-toml" },
+    { id = "check-yaml" },
+    { id = "trailing-whitespace" },
+    { id = "end-of-file-fixer" },
+]
+
+[[repos]]
+repo = "local"
+
+[[repos.hooks]]
+id = "uv-lock"
+name = "Check uv.lock"
+language = "system"
+entry = "uv lock --check"
+files = '^(pyproject\.toml|uv\.lock|Cargo\.toml|Cargo\.lock)$'
+pass_filenames = false
+
+[[repos.hooks]]
+id = "ruff-check"
+name = "Lint Python"
+language = "system"
+entry = "uv run --locked --only-dev ruff check --fix"
+types = ["python"]
+
+[[repos.hooks]]
+id = "ruff-format"
+name = "Format Python"
+language = "system"
+entry = "uv run --locked --only-dev ruff format"
+types = ["python"]
+
+[[repos.hooks]]
+id = "ty"
+name = "Check Python types"
+language = "system"
+entry = "uv run --locked --only-dev ty check"
+files = '(^pyproject\.toml$|^uv\.lock$|\.pyi?$|/py\.typed$)'
+pass_filenames = false
+
+[[repos.hooks]]
+id = "rustfmt"
+name = "Check Rust formatting"
+language = "system"
+entry = "cargo fmt --all -- --check"
+files = '(\.rs$|^(Cargo|rust-toolchain)\.toml$)'
+pass_filenames = false
+
+[[repos.hooks]]
+id = "clippy"
+name = "Lint Rust"
+language = "system"
+entry = "cargo clippy --locked --workspace --all-targets -- -D warnings"
+files = '(\.rs$|^Cargo\.(toml|lock)$|^rust-toolchain\.toml$|^crates/embree/)'
+pass_filenames = false

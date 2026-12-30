@@ -1,0 +1,19 @@
+{
+  "rays": 65536,
+  "seed": 42,
+  "environment": {"node": "ambient", "temperature_k": 295},
+  "surfaces": [
+    {
+      "node": "mass",
+      "temperature_k": 4,
+      "emissivity": 0.4,
+      "geometry": {"kind": "sphere", "center_m": [0, 0, 0], "radius_m": 0.1}
+    },
+    {
+      "node": "screen",
+      "temperature_k": 80,
+      "emissivity": 0.5,
+      "geometry": {"kind": "sphere", "center_m": [0, 0, 0], "radius_m": 0.2}
+    }
+  ]
+}

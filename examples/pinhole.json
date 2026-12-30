@@ -1,0 +1,27 @@
+{
+  "seed": 0,
+  "probe": {
+    "node": "sensor",
+    "temperature_k": 4,
+    "absorptance": 1,
+    "center_m": [0, 0, 0],
+    "normal": [0, 0, 1],
+    "shape": {"kind": "disk", "radius_m": 0.001}
+  },
+  "environment": {"node": "room", "temperature_k": 295},
+  "surfaces": [
+    {
+      "node": "screen",
+      "temperature_k": 4,
+      "emissivity": 1,
+      "geometry": {
+        "kind": "panel",
+        "center_m": [0, 0, 0.5],
+        "normal": [0, 0, -1],
+        "holes": [
+          {"shape": {"kind": "disk", "radius_m": 0.001}}
+        ]
+      }
+    }
+  ]
+}

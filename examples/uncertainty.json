@@ -1,0 +1,32 @@
+{
+  "model": {
+    "solve": {
+      "nodes": [
+        {"name": "bath", "fixed_k": 4},
+        {"name": "heater", "power_w": 0.2, "initial_k": 6}
+      ],
+      "links": [
+        {
+          "name": "mount",
+          "from": "heater",
+          "to": "bath",
+          "law": {"kind": "conductance", "w_per_k": 0.1}
+        }
+      ]
+    }
+  },
+  "parameters": [
+    {
+      "name": "power_w",
+      "path": ["nodes", "heater", "power_w"],
+      "distribution": {"kind": "uniform", "min": 0.1, "max": 0.3}
+    }
+  ],
+  "outputs": [
+    {"name": "heater_k", "path": ["nodes", "heater", "temperature_k"], "upper": 6.5},
+    {"name": "bath_w", "path": ["nodes", "bath", "removed_w"]}
+  ],
+  "samples": 8192,
+  "replicates": 8,
+  "seed": 42
+}

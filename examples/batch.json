@@ -1,0 +1,30 @@
+[
+  {
+    "nodes": [
+      {"name": "bath", "fixed_k": 4},
+      {"name": "heater", "power_w": 0.1, "initial_k": 8}
+    ],
+    "links": [
+      {
+        "name": "mount",
+        "from": "heater",
+        "to": "bath",
+        "law": {"kind": "conductance", "w_per_k": 0.1}
+      }
+    ]
+  },
+  {
+    "nodes": [
+      {"name": "bath", "fixed_k": 4},
+      {"name": "heater", "power_w": 0.4, "initial_k": 8}
+    ],
+    "links": [
+      {
+        "name": "mount",
+        "from": "heater",
+        "to": "bath",
+        "law": {"kind": "conductance", "w_per_k": 0.1}
+      }
+    ]
+  }
+]

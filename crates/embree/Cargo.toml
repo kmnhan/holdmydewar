@@ -1,0 +1,17 @@
+[package]
+name = "holdmydewar-embree"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.90"
+license = "Apache-2.0"
+publish = false
+links = "embree4"
+
+[build-dependencies]
+cmake = "0.1.58"
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[lints.clippy]
+undocumented_unsafe_blocks = "deny"

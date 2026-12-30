@@ -1,0 +1,19 @@
+{
+  "rays": 250000,
+  "seed": 166,
+  "probe": {
+    "node": "cold mass",
+    "temperature_k": 4,
+    "absorptance": 0.4,
+    "geometry": {"kind": "sphere", "center_m": [0, 0, 0], "radius_m": 0.1}
+  },
+  "environment": {"node": "room", "temperature_k": 300},
+  "surfaces": [
+    {
+      "node": "shield",
+      "temperature_k": 80,
+      "emissivity": 0.5,
+      "geometry": {"kind": "sphere", "center_m": [0, 0, 0], "radius_m": 0.2}
+    }
+  ]
+}

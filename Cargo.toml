@@ -1,0 +1,45 @@
+[package]
+name = "holdmydewar"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.90"
+license = "Apache-2.0"
+description = "Cryogenic thermal networks, radiation exchange and shield design studies"
+repository = "https://github.com/kmnhan/holdmydewar"
+publish = false
+
+[workspace]
+members = ["crates/embree"]
+resolver = "3"
+
+[features]
+default = ["embree"]
+embree = ["dep:holdmydewar-embree"]
+
+[dependencies]
+anyhow = "1"
+fastrand = "2"
+holdmydewar-embree = { path = "crates/embree", optional = true }
+libm = "0.2"
+nalgebra = { version = "0.35", default-features = false, features = ["std"] }
+rayon = "1.10"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+statrs = { version = "0.19", default-features = false, features = ["std"] }
+stl_io = "0.11"
+
+[lints.rust]
+unsafe_code = "forbid"
+unused_must_use = "deny"
+
+[lints.clippy]
+dbg_macro = "deny"
+todo = "deny"
+unimplemented = "deny"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+[profile.test]
+opt-level = 1

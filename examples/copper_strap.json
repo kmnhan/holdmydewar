@@ -1,0 +1,38 @@
+{
+  "nodes": [
+    {"name": "first", "power_w": 10},
+    {"name": "second", "power_w": 0.1},
+    {"name": "shoe", "initial_k": 3},
+    {"name": "payload", "initial_k": 4, "power_w": 0.025}
+  ],
+  "load_maps": [
+    {
+      "nodes": ["first", "second"],
+      "first_w": [0, 40],
+      "second_w": [0, 1],
+      "temperature_k": [[[22, 2.2], [22.4, 5.2]], [[42, 1.8], [42.4, 4.8]]]
+    }
+  ],
+  "links": [
+    {
+      "name": "cold joint",
+      "from": "shoe",
+      "to": "second",
+      "law": {
+        "kind": "power_contact",
+        "g_ref_w_per_k": 0.2,
+        "temperature": {"t_ref_k": 4, "exponent": 1, "min_k": 1, "max_k": 10}
+      }
+    },
+    {
+      "name": "strap",
+      "from": "payload",
+      "to": "shoe",
+      "law": {
+        "kind": "solid",
+        "material": {"kind": "hust_copper", "rrr_273": 100},
+        "geometry": {"kind": "rod", "area_m2": 5e-05, "length_m": 0.2}
+      }
+    }
+  ]
+}

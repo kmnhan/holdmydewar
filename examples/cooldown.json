@@ -1,0 +1,23 @@
+{
+  "dt_s": 2,
+  "steps": 30,
+  "network": {
+    "nodes": [
+      {"name": "bath", "fixed_k": 4},
+      {
+        "name": "block",
+        "initial_k": 50,
+        "capacity_j_per_k": [[4, 0.01], [10, 0.2], [30, 1.2], [50, 2.0]],
+        "power_w": 0.01
+      }
+    ],
+    "links": [
+      {
+        "name": "mount",
+        "from": "block",
+        "to": "bath",
+        "law": {"kind": "conductance", "w_per_k": 0.08}
+      }
+    ]
+  }
+}

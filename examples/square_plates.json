@@ -1,0 +1,28 @@
+{
+  "rays": 1048576,
+  "seed": 124907,
+  "probe": {
+    "node": "cold",
+    "temperature_k": 4,
+    "absorptance": 1,
+    "center_m": [0, 0, 0],
+    "normal": [0, 0, 1],
+    "x_axis": [1, 0, 0],
+    "shape": {"kind": "rectangle", "width_m": 0.1, "height_m": 0.1}
+  },
+  "environment": {"node": "enclosure", "temperature_k": 4},
+  "surfaces": [
+    {
+      "node": "warm",
+      "temperature_k": 300,
+      "emissivity": 1,
+      "geometry": {
+        "kind": "triangles",
+        "vertices_m": [
+          [[-0.05, -0.05, 0.1], [0.05, 0.05, 0.1], [0.05, -0.05, 0.1]],
+          [[-0.05, -0.05, 0.1], [-0.05, 0.05, 0.1], [0.05, 0.05, 0.1]]
+        ]
+      }
+    }
+  ]
+}

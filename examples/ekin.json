@@ -1,0 +1,43 @@
+{
+  "nodes": [
+    {"name": "warm", "fixed_k": 300},
+    {"name": "bath", "fixed_k": 4, "power_w": 0.042}
+  ],
+  "links": [
+    {
+      "name": "tube",
+      "from": "warm",
+      "to": "bath",
+      "law": {
+        "kind": "solid",
+        "geometry": {
+          "kind": "axial_tube",
+          "inner_radius_m": 0.0098,
+          "outer_radius_m": 0.0102,
+          "length_m": 1.5
+        },
+        "material": {"kind": "integral_table", "points": [[4, 0], [300, 3060]]}
+      }
+    },
+    {
+      "name": "copper instrumentation",
+      "from": "warm",
+      "to": "bath",
+      "law": {
+        "kind": "solid",
+        "geometry": {"kind": "rod", "area_m2": 2.54e-07, "length_m": 1.5},
+        "material": {"kind": "integral_table", "points": [[4, 0], [300, 162000]]}
+      }
+    },
+    {
+      "name": "thermometer proxy",
+      "from": "warm",
+      "to": "bath",
+      "law": {
+        "kind": "solid",
+        "geometry": {"kind": "rod", "area_m2": 1.016e-07, "length_m": 1.5},
+        "material": {"kind": "integral_table", "points": [[4, 0], [300, 5160]]}
+      }
+    }
+  ]
+}
